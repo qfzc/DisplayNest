@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/LidOpen.png" width="128" height="128" alt="LidOpen – MacBook 开盖息屏工具">
+  <img src="assets/LidOpen.svg" width="128" height="128" alt="LidOpen – MacBook 开盖息屏工具">
 </p>
 
 # LidOpen · MacBook 开盖息屏

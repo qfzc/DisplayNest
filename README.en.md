@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/LidOpen.png" width="128" alt="LidOpen macOS display utility"></p>
+<p align="center"><img src="assets/LidOpen.svg" width="128" alt="LidOpen macOS display utility"></p>
 
 # LidOpen · Turn off the MacBook screen with the lid open
 
