@@ -30,11 +30,19 @@ final class Controller: NSObject, NSApplicationDelegate, ObservableObject {
     @Published var monitors: [Monitor] = []
     @Published var selected = Set(prefs.stringArray(forKey: "selected") ?? [])
     @Published var automatic = prefs.object(forKey: "automatic") as? Bool ?? true
-    @Published var status = ""
+    @Published var language = Language(rawValue: prefs.string(forKey: "language") ?? "") ?? .system {
+        didSet {
+            prefs.set(language.rawValue, forKey: "language")
+            updateMenu()
+        }
+    }
+    var strings: Strings { Strings(language) }
+    private var statusKey: Strings.Key?
+    var status: String { statusKey.map(strings.callAsFunction) ?? "" }
     var window: NSWindow?
     var disabled: [UInt32: Monitor] = [:]
     var manualOff = false
-    var errorMessage: String?
+    var errorMessage: Strings.Key?
     let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
     var saved: UInt32 {
         get { UInt32(prefs.integer(forKey: "panel")) }
@@ -68,19 +76,25 @@ final class Controller: NSObject, NSApplicationDelegate, ObservableObject {
     @objc func asleep() { sleeping = true }
     @objc func awake() { sleeping = false; pending = 0; blocked = false }
 
-    func draw(_ message: String) {
+    func draw(_ message: Strings.Key) {
         let label = errorMessage ?? message
-        guard label != status else { return }
-        status = label
-        item.button?.title = NSLocalizedString("内屏", comment: "")
+        guard label != statusKey else { return }
+        statusKey = label
+        updateMenu()
+    }
+
+    func updateMenu() {
+        let strings = self.strings
+        let label = status
+        item.button?.title = strings(.shortTitle)
         item.button?.toolTip = label
         let menu = NSMenu()
         menu.addItem(withTitle: label, action: nil, keyEquivalent: "")
         menu.addItem(.separator())
-        for (title, action) in [(NSLocalizedString("显示器设置…", comment: ""), #selector(showSettings)),
-                                (NSLocalizedString("自动关闭内屏", comment: ""), #selector(enable)),
-                                (NSLocalizedString("全部开启并暂停自动关闭", comment: ""), #selector(restore)),
-                                (NSLocalizedString("恢复全部并退出", comment: ""), #selector(quit))] {
+        for (title, action) in [(strings(.settings), #selector(showSettings)),
+                                (strings(.autoMenu), #selector(enable)),
+                                (strings(.restoreMenu), #selector(restore)),
+                                (strings(.quitMenu), #selector(quit))] {
             let entry = menu.addItem(withTitle: title, action: action, keyEquivalent: "")
             entry.target = self
             if action == #selector(enable) { entry.state = automatic ? .on : .off }
@@ -113,21 +127,21 @@ final class Controller: NSObject, NSApplicationDelegate, ObservableObject {
         })
         let active = screens.ids.filter { CGDisplayIsActive($0) != 0 }
         let panel = screens.panel ?? saved
-        var rows = [Monitor(id: panel, name: NSLocalizedString("MacBook 内置显示屏", comment: ""), key: "builtin",
-            detail: active.contains(panel) ? NSLocalizedString("已开启", comment: "") : (saved == 0 ? NSLocalizedString("未连接", comment: "") : NSLocalizedString("已关闭", comment: "")),
+        var rows = [Monitor(id: panel, deviceName: nil, key: "builtin",
+            detail: active.contains(panel) ? .on : (saved == 0 ? .disconnected : .off),
             active: active.contains(panel), builtin: true,
             canChange: active.contains(panel) ? !screens.external.isEmpty && CGDisplayIsInMirrorSet(panel) == 0 : saved != 0)]
         for id in screens.ids where CGDisplayIsBuiltin(id) == 0 {
             if active.contains(id) { disabled[id] = nil }
             let mirror = CGDisplayIsInMirrorSet(id) != 0
-            let info = mirror ? NSLocalizedString("镜像模式", comment: "") : (CGDisplayIsMain(id) != 0 ? NSLocalizedString("主显示器", comment: "") : NSLocalizedString("扩展显示器", comment: ""))
+            let info: Strings.Key = mirror ? .mirror : (CGDisplayIsMain(id) != 0 ? .main : .extended)
             let resolution = CGDisplayCopyDisplayMode(id).map { "  ·  \($0.pixelWidth) × \($0.pixelHeight)" } ?? ""
-            rows.append(Monitor(id: id, name: names[id] ?? String(format: NSLocalizedString("显示器 %u", comment: "Fallback display name"), id), key: key(id),
-                detail: info + resolution, active: active.contains(id), builtin: false,
+            rows.append(Monitor(id: id, deviceName: names[id], key: key(id),
+                detail: info, resolution: resolution, active: active.contains(id), builtin: false,
                 canChange: !mirror && active.count > 1 && screens.external.contains(id)))
         }
         for (id, old) in disabled.sorted(by: { $0.key < $1.key }) where !screens.ids.contains(id) {
-            rows.append(Monitor(id: id, name: old.name, key: old.key, detail: NSLocalizedString("已关闭", comment: ""),
+            rows.append(Monitor(id: id, deviceName: old.deviceName, key: old.key, detail: .off,
                 active: false, builtin: false, canChange: true))
         }
         if rows != monitors { monitors = rows }
@@ -156,7 +170,7 @@ final class Controller: NSObject, NSApplicationDelegate, ObservableObject {
             } else {
                 if !on { disabled[row.id] = row }
             }
-        } catch { errorMessage = NSLocalizedString("切换失败，请检查显示器连接", comment: "") }
+        } catch { errorMessage = .connectionError }
         check()
     }
 
@@ -173,7 +187,7 @@ final class Controller: NSObject, NSApplicationDelegate, ObservableObject {
         prefs.set(value, forKey: "automatic")
         pending = 0
         blocked = false
-        status = ""
+        statusKey = nil
         check()
     }
     @objc func enable() { mode(!automatic) }
@@ -194,40 +208,40 @@ final class Controller: NSObject, NSApplicationDelegate, ObservableObject {
         let usable = screens.external.contains { selected.contains(key($0)) }
         let hide = manualOff || (automatic && usable)
         if let panel = screens.panel, CGDisplayIsActive(panel) != 0 {
-            if manualOff { manualOff = false; draw(NSLocalizedString("内屏已开启", comment: "")); saved = 0; return }
+            if manualOff { manualOff = false; draw(.panelOn); saved = 0; return }
             saved = 0
             guard hide else {
                 pending = 0
-                draw(automatic ? NSLocalizedString("等待选中的外接屏", comment: "") : NSLocalizedString("内屏已开启", comment: ""))
+                draw(automatic ? .waiting : .panelOn)
                 return
             }
-            guard CGDisplayIsInMirrorSet(panel) == 0 else { draw(NSLocalizedString("镜像模式下暂停", comment: "")); return }
+            guard CGDisplayIsInMirrorSet(panel) == 0 else { draw(.paused); return }
             pending += 1
-            guard pending >= 2 else { draw(NSLocalizedString("正在确认外接屏", comment: "")); return }
+            guard pending >= 2 else { draw(.checking); return }
             guard Date().timeIntervalSince(lastHide) > 5 else {
                 blocked = true
-                draw(NSLocalizedString("内屏未能保持关闭，请重新选择模式", comment: ""))
+                draw(.retryMode)
                 return
             }
             lastHide = Date()
             saved = panel
         } else if hide || saved == 0 {
             pending = 0
-            draw(saved == 0 ? NSLocalizedString("内屏未连接", comment: "") : NSLocalizedString("内屏已关闭", comment: ""))
+            draw(saved == 0 ? .panelMissing : .panelOff)
             return
         }
         pending = 0
-        guard saved != 0, CGDisplayIsBuiltin(saved) != 0 else { draw(NSLocalizedString("等待内屏可用", comment: "")); return }
+        guard saved != 0, CGDisplayIsBuiltin(saved) != 0 else { draw(.waitingPanel); return }
         if !hide {
             guard Date().timeIntervalSince(lastRestore) > 4 else { return }
             lastRestore = Date()
         }
         do {
             try setEnabled(saved, !hide)
-            draw(hide ? NSLocalizedString("正在关闭内屏", comment: "") : NSLocalizedString("正在恢复内屏", comment: ""))
+            draw(hide ? .disabling : .restoring)
         } catch {
             blocked = hide
-            draw(NSLocalizedString("切换失败，请重新选择模式", comment: ""))
+            draw(.failed)
         }
     }
 }

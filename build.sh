@@ -17,7 +17,8 @@ for size in 16 32 128 256 512; do
     done
 done
 iconutil -c icns "$icons" -o "$app/Contents/Resources/LidOpen.icns"
-swiftc -O Display.swift Settings.swift main.swift -o "$app/Contents/MacOS/LidOpen"
+cp -R Resources/*.lproj "$app/Contents/Resources/"
+swiftc -O Localization.swift Display.swift Settings.swift main.swift -o "$app/Contents/MacOS/LidOpen"
 cat > "$app/Contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
 <plist version="1.0"><dict>

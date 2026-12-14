@@ -1,22 +1,18 @@
-# LidOpen — Turn off the MacBook screen with the lid open
-
-[简体中文 · MacBook 不合盖关闭内屏，只用外接显示器](README.zh-CN.md) · [Download](#install) · [Display controls](#display-controls) · [FAQ](#faq)
-
-**How do I use only an external monitor without closing my MacBook?** Set the external monitor to extend your desktop, then use LidOpen to disable the built-in display. Your pointer and windows stay on the external monitor while the built-in keyboard, camera and microphone remain available.
-
-LidOpen is a macOS menu bar app that lets you choose **which monitors trigger automatic switching**. Use two external displays at your desk and keep the laptop screen on when you connect a meeting-room projector.
-
 <p align="center">
-  <img src="assets/cover.svg" width="100%" alt="LidOpen for macOS — two external monitors active, MacBook display off">
+  <img src="assets/LidOpen.svg" width="128" height="128" alt="LidOpen – MacBook 开盖息屏工具">
 </p>
 
-## Install
+# LidOpen · MacBook 开盖息屏
 
-**[Download LidOpen v0.1.0 for Apple Silicon](https://github.com/qfzc/LidOpen/releases/tag/v0.1.0)**. Unzip `LidOpen-v0.1.0-macOS-arm64.zip` and move `LidOpen.app` to Applications. This build requires macOS 15.0 or later. It is ad-hoc signed and has not been notarized by Apple. macOS may warn that it cannot verify the developer.
+**保持 MacBook 开盖，关闭内置屏幕，只用外接显示器。** LidOpen 是一款用 Swift 和 SwiftUI 编写的 macOS 菜单栏工具。你可以让内屏退出桌面，继续使用内置麦克风、摄像头和键盘，鼠标和窗口也不会跑到已关闭的屏幕上。
 
-> **Compatibility** · Tested on a MacBook Pro with M1 Pro and macOS 15.7.3. LidOpen uses the private CoreGraphics function `CGSConfigureDisplayEnabled`. Other Macs and macOS versions may behave differently.
+[English guide](README.en.md) · [安装](#安装) · [使用](#使用) · [常见问题](#常见问题)
 
-**Build from source** with Xcode Command Line Tools. Run `xcode-select --install` if needed. Quit any previous version before rebuilding.
+**Turn off your MacBook display with the lid open.** Choose which external monitors trigger automatic display switching, or toggle each screen from the macOS menu bar.
+
+## 安装
+
+已在 Apple M1 Pro、macOS 15.7.3 上验证。需要 Xcode Command Line Tools。首次安装开发工具可运行 `xcode-select --install`。升级前请先从菜单栏退出旧版。
 
 ```sh
 git clone https://github.com/qfzc/LidOpen.git
@@ -25,48 +21,28 @@ bash build.sh
 open ~/Applications/LidOpen.app
 ```
 
-## Display controls
+应用安装到当前用户的「应用程序」目录，无需 BetterDisplay。界面默认跟随系统，支持简体中文、繁体中文、英语、日语、韩语、法语、德语、西班牙语和葡萄牙语。可在设置窗口底部的「语言」菜单切换，选择会立即生效并自动保存。
 
-<img align="right" width="44%" src="assets/settings-en.png" alt="LidOpen settings with the MacBook display off and two external monitors active">
+## 使用
 
-### How do I automatically disable the built-in display when an external monitor connects?
+打开 LidOpen，或点击菜单栏「内屏」→「显示器设置…」。关闭窗口后，应用继续在后台运行。
 
-1. Leave the lid open. In macOS **System Settings → Displays**, use an extended desktop.
-2. Launch LidOpen. On first launch, automation is on and current extended displays are selected, so the MacBook screen may turn off immediately.
-3. Open **LidOpen → Display Settings…** in the menu bar. Under **Automatically turn off the built-in display**, select only the monitors that should trigger the rule.
+- **只用外接屏**：打开「自动关闭 MacBook 内屏」，勾选办公桌上的外接显示器。任一勾选的屏幕处于活动扩展模式时，内屏自动关闭。最后一台匹配的屏幕断开后，应用会尝试恢复内屏。
+- **单独关闭一块屏幕**：使用对应名称旁的开关。手动切换内屏会暂停自动模式。镜像模式和最后一块活动屏幕有切换限制。
+- **恢复全部屏幕**：点击「全部开启」，暂停自动模式并尝试恢复本次运行中关闭的显示器。
 
-Any selected monitor extending the desktop triggers the rule. When the last matching display disconnects, LidOpen tries to turn the built-in screen back on.
+首次启动默认选择当前扩展屏，建议只勾选实体显示器。选择按显示器 UUID 保存，更换接口或扩展坞后可能需要重新勾选。
 
-### Can I turn off the internal screen just once?
+## 常见问题
 
-Disable automation, then switch off **Built-in Display**. **Enable All** restores displays and turns automation off. Manually toggling the built-in display also turns automation off. Re-enable it when you want the rule to run again.
+### 开盖息屏和把亮度调到零有什么区别？
 
-<br clear="right">
+LidOpen 让屏幕退出 macOS 桌面。外接显示器失去信号后是否进入待机取决于硬件。工具不会修改系统音频输入或麦克风权限。
 
-## FAQ
+### 如果屏幕没有恢复怎么办？
 
-### Why does the mouse still move onto my MacBook screen at zero brightness?
+重新连接外接屏，选择「全部开启」。外接屏手动关闭记录仅在本次运行中有效。异常退出后可重新插拔外接屏，必要时重新登录。卸载前请在菜单栏选择「恢复全部并退出」，再移除应用。
 
-A dark panel still occupies desktop space. LidOpen disconnects the internal display from the macOS desktop, so the pointer and windows stay on active screens. This setup is sometimes called open-lid clamshell mode.
+### 支持哪些 Mac？
 
-### Can I use two external monitors with the lid open?
-
-Yes, if your Mac and dock already support that extended desktop configuration. LidOpen does not increase the hardware display limit. Select both desk monitors and leave the projector unchecked. Connecting only the projector will then leave the laptop display on.
-
-### Do I need BetterDisplay to turn off the laptop screen?
-
-No. LidOpen runs independently and focuses on connecting and disconnecting displays. It does not provide DDC brightness controls, virtual displays or custom HiDPI resolutions.
-
-### Why is my MacBook screen still on?
-
-Check that automation is enabled and a selected monitor is extending the desktop. Mirroring limits switching. Screen UUIDs can change when you switch docks or ports, so you may need to select the monitor again. The last usable display cannot be switched off manually.
-
-### Can I use the MacBook microphone and webcam on a video call?
-
-Yes. Keep the lid open and select the built-in microphone and camera in your call app. LidOpen leaves audio settings and app permissions unchanged.
-
-### How do I restore the built-in display or uninstall LidOpen?
-
-Reconnect the external monitor and click **Enable All**. Closing settings leaves LidOpen running. Choose **Restore All and Quit** before removing the app. Manual external display state lasts only for the current run. After an unexpected exit, reconnect the display or log out and back in if needed.
-
-[Report a display issue](https://github.com/qfzc/LidOpen/issues/new) with your Mac model, macOS version, connection type and steps to reproduce.
+目前仅验证了上述 M1 Pro 环境。LidOpen 使用非公开的 CoreGraphics 接口 `CGSConfigureDisplayEnabled`，其他机型或 macOS 更新可能影响兼容性。反馈问题时请附上机型、macOS 版本、显示器连接方式和复现步骤。

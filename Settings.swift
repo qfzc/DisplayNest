@@ -2,27 +2,34 @@ import SwiftUI
 
 struct Monitor: Identifiable, Equatable {
     let id: UInt32
-    let name: String
+    let deviceName: String?
     let key: String
-    let detail: String
+    let detail: Strings.Key
+    var resolution = ""
     let active: Bool
     let builtin: Bool
     let canChange: Bool
+
+    func name(in strings: Strings) -> String {
+        if builtin { return strings(.builtIn) }
+        return deviceName ?? "\(strings(.display)) \(id)"
+    }
 }
 
 struct SettingsPanel: View {
     @ObservedObject var app: Controller
 
     var body: some View {
+        let strings = app.strings
         VStack(alignment: .leading, spacing: 18) {
             HStack(spacing: 12) {
                 Image(systemName: "display.2").font(.system(size: 26)).foregroundStyle(.blue)
                 VStack(alignment: .leading, spacing: 3) {
-                    Text("显示器").font(.title2.bold())
-                    Text(app.status).foregroundStyle(.secondary)
+                    Text(strings(.displays)).font(.title2.bold())
+                    Text(app.status).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 }
                 Spacer()
-                Button("全部开启") { app.restore() }
+                Button(strings(.enableAll)) { app.restore() }.fixedSize()
             }
             VStack(spacing: 0) {
                 ForEach(app.monitors) { screen in
@@ -32,31 +39,40 @@ struct SettingsPanel: View {
                             .font(.system(size: 23)).frame(width: 34)
                             .foregroundColor(screen.active ? .accentColor : .secondary)
                         VStack(alignment: .leading, spacing: 4) {
-                            Text(screen.name).font(.headline).lineLimit(1)
-                            Text(screen.detail).font(.callout).foregroundStyle(.secondary)
+                            Text(screen.name(in: strings)).font(.headline).lineLimit(1)
+                            Text(strings(screen.detail) + screen.resolution).font(.callout).foregroundStyle(.secondary)
                         }
                         Spacer()
-                        Toggle(screen.name, isOn: Binding(get: { screen.active }, set: {
+                        Toggle(screen.name(in: strings), isOn: Binding(get: { screen.active }, set: {
                             app.switchScreen(screen, on: $0)
                         })).labelsHidden().toggleStyle(.switch).disabled(!screen.canChange)
                     }.padding(.horizontal, 15).frame(height: 64)
                 }
             }.card()
             VStack(alignment: .leading, spacing: 12) {
-                Toggle("自动关闭 MacBook 内屏", isOn: Binding(get: { app.automatic },
+                Toggle(strings(.autoTitle), isOn: Binding(get: { app.automatic },
                     set: { app.mode($0) })).font(.headline).toggleStyle(.switch)
                     .frame(maxWidth: .infinity, alignment: .leading)
                 Divider()
-                Text("任一勾选的外接屏正在扩展桌面时关闭内屏，全部断开后恢复。")
+                Text(strings(.explanation))
                     .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
                 ForEach(app.monitors.filter { !$0.builtin }) { screen in
-                    Toggle(screen.name, isOn: Binding(get: { app.selected.contains(screen.key) },
+                    Toggle(screen.name(in: strings), isOn: Binding(get: { app.selected.contains(screen.key) },
                         set: { app.select(screen.key, $0) })).toggleStyle(.checkbox)
                 }
-                if app.monitors.allSatisfy({ $0.builtin }) { Text("请连接外接显示器").foregroundStyle(.secondary) }
+                if app.monitors.allSatisfy({ $0.builtin }) { Text(strings(.connect)).foregroundStyle(.secondary) }
             }.padding(16).card()
-            Text("手动切换内屏会暂停自动模式。最后一块可用屏幕不能关闭。")
+            Text(strings(.hint))
                 .font(.callout).foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            HStack {
+                Image(systemName: "globe").foregroundStyle(.secondary)
+                Picker(strings(.language), selection: $app.language) {
+                    ForEach(Language.allCases, id: \.self) { language in
+                        Text(language.name(in: strings)).tag(language)
+                    }
+                }.fixedSize()
+            }
         }.padding(24).frame(width: 500).background(Color(nsColor: .windowBackgroundColor))
     }
 }
