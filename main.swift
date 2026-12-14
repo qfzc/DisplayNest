@@ -1,4 +1,5 @@
 import Cocoa
+import SwiftUI
 
 let prefs = UserDefaults.standard
 func model(_ id: UInt32) -> String {
@@ -20,23 +21,39 @@ struct Screens {
     }
 }
 
-final class Controller: NSObject, NSApplicationDelegate {
+func key(_ id: UInt32) -> String {
+    guard let uuid = CGDisplayCreateUUIDFromDisplayID(id)?.takeRetainedValue() else { return model(id) }
+    return CFUUIDCreateString(nil, uuid) as String
+}
+
+final class Controller: NSObject, NSApplicationDelegate, ObservableObject {
+    @Published var monitors: [Monitor] = []
+    @Published var selected = Set(prefs.stringArray(forKey: "selected") ?? [])
+    @Published var automatic = prefs.object(forKey: "automatic") as? Bool ?? true
+    @Published var status = ""
+    var window: NSWindow?
+    var disabled: [UInt32: Monitor] = [:]
+    var manualOff = false
+    var errorMessage: String?
     let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-    var automatic = prefs.object(forKey: "automatic") as? Bool ?? true
     var saved: UInt32 {
         get { UInt32(prefs.integer(forKey: "panel")) }
         set { prefs.set(Int(newValue), forKey: "panel") }
     }
-    var trusted = prefs.stringArray(forKey: "models") ?? []
+
     var pending = 0
     var lastHide = Date.distantPast
     var lastRestore = Date.distantPast
     var blocked = false
     var sleeping = false
-    var status = ""
+
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        if trusted.isEmpty { remember() }
+        if prefs.object(forKey: "selected") == nil, let screens = Screens() {
+            let old = prefs.stringArray(forKey: "models")
+            selected = Set(screens.external.filter { old?.contains(model($0)) ?? true }.map(key))
+            prefs.set(Array(selected), forKey: "selected")
+        }
         let center = NSWorkspace.shared.notificationCenter
         for name in [NSWorkspace.screensDidSleepNotification, NSWorkspace.willSleepNotification] {
             center.addObserver(self, selector: #selector(asleep), name: name, object: nil)
@@ -44,40 +61,114 @@ final class Controller: NSObject, NSApplicationDelegate {
         for name in [NSWorkspace.screensDidWakeNotification, NSWorkspace.didWakeNotification] {
             center.addObserver(self, selector: #selector(awake), name: name, object: nil)
         }
-        draw("正在检测")
+        check()
+        showSettings()
         Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in self?.check() }
     }
     @objc func asleep() { sleeping = true }
     @objc func awake() { sleeping = false; pending = 0; blocked = false }
 
     func draw(_ message: String) {
-        guard message != status else { return }
-        status = message
+        let label = errorMessage ?? message
+        guard label != status else { return }
+        status = label
         item.button?.title = "内屏"
-        item.button?.toolTip = message
+        item.button?.toolTip = label
         let menu = NSMenu()
-        menu.addItem(withTitle: message, action: nil, keyEquivalent: "")
+        menu.addItem(withTitle: label, action: nil, keyEquivalent: "")
         menu.addItem(.separator())
-        for (title, action) in [("自动关闭内屏", #selector(enable)),
-                                ("恢复内屏并暂停自动关闭", #selector(restore)),
-                                ("记住当前外接屏并启用", #selector(remember)),
-                                ("恢复内屏并退出", #selector(quit))] {
+        for (title, action) in [("显示器设置…", #selector(showSettings)),
+                                ("自动关闭内屏", #selector(enable)),
+                                ("全部开启并暂停自动关闭", #selector(restore)),
+                                ("恢复全部并退出", #selector(quit))] {
             let entry = menu.addItem(withTitle: title, action: action, keyEquivalent: "")
             entry.target = self
             if action == #selector(enable) { entry.state = automatic ? .on : .off }
         }
         item.menu = menu
     }
-    @objc func remember() {
-        guard let screens = Screens(), !screens.external.isEmpty else {
-            draw("请先连接并扩展外接屏")
-            return
+    @objc func showSettings() {
+        if window == nil {
+            let view = NSHostingController(rootView: SettingsPanel(app: self))
+            let panel = NSWindow(contentViewController: view)
+            panel.styleMask = [.titled, .closable, .miniaturizable]
+            panel.title = "LidOpen"
+            panel.isReleasedWhenClosed = false
+            panel.center()
+            window = panel
         }
-        trusted = screens.external.map(model)
-        prefs.set(trusted, forKey: "models")
-        enable()
+        NSApp.activate(ignoringOtherApps: true)
+        window?.makeKeyAndOrderFront(nil)
     }
+
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        showSettings()
+        return true
+    }
+
+    func refresh(_ screens: Screens) {
+        let names = Dictionary(uniqueKeysWithValues: NSScreen.screens.compactMap { screen -> (UInt32,String)? in
+            guard let id = screen.deviceDescription[NSDeviceDescriptionKey("NSScreenNumber")] as? UInt32 else { return nil }
+            return (id, screen.localizedName)
+        })
+        let active = screens.ids.filter { CGDisplayIsActive($0) != 0 }
+        let panel = screens.panel ?? saved
+        var rows = [Monitor(id: panel, name: "MacBook 内置显示屏", key: "builtin",
+            detail: active.contains(panel) ? "已开启" : (saved == 0 ? "未连接" : "已关闭"),
+            active: active.contains(panel), builtin: true,
+            canChange: active.contains(panel) ? !screens.external.isEmpty && CGDisplayIsInMirrorSet(panel) == 0 : saved != 0)]
+        for id in screens.ids where CGDisplayIsBuiltin(id) == 0 {
+            if active.contains(id) { disabled[id] = nil }
+            let mirror = CGDisplayIsInMirrorSet(id) != 0
+            let info = mirror ? "镜像模式" : (CGDisplayIsMain(id) != 0 ? "主显示器" : "扩展显示器")
+            let resolution = CGDisplayCopyDisplayMode(id).map { "  ·  \($0.pixelWidth) × \($0.pixelHeight)" } ?? ""
+            rows.append(Monitor(id: id, name: names[id] ?? "显示器 \(id)", key: key(id),
+                detail: info + resolution, active: active.contains(id), builtin: false,
+                canChange: !mirror && active.count > 1 && screens.external.contains(id)))
+        }
+        for (id, old) in disabled.sorted(by: { $0.key < $1.key }) where !screens.ids.contains(id) {
+            rows.append(Monitor(id: id, name: old.name, key: old.key, detail: "已关闭",
+                active: false, builtin: false, canChange: true))
+        }
+        if rows != monitors { monitors = rows }
+    }
+
+    func select(_ uuid: String, _ on: Bool) {
+        if on { selected.insert(uuid) } else { selected.remove(uuid) }
+        prefs.set(Array(selected), forKey: "selected")
+        if automatic { mode(true) }
+    }
+
+    func switchScreen(_ row: Monitor, on: Bool) {
+        guard let screens = Screens() else { return }
+        refresh(screens)
+        guard monitors.contains(row), row.canChange, row.active != on else { return }
+        guard (CGDisplayIsBuiltin(row.id) != 0) == row.builtin else { return }
+        errorMessage = nil
+        do {
+            try setEnabled(row.id, on)
+            if row.builtin {
+                saved = on ? 0 : row.id
+                manualOff = !on
+                automatic = false
+                prefs.set(false, forKey: "automatic")
+                blocked = false
+            } else {
+                if !on { disabled[row.id] = row }
+            }
+        } catch { errorMessage = "切换失败，请检查显示器连接" }
+        check()
+    }
+
+    func restoreExternals() {
+        for row in Array(disabled.values) { switchScreen(row, on: true) }
+    }
+
     func mode(_ value: Bool) {
+        manualOff = false
+        errorMessage = nil
+        lastHide = .distantPast
+        lastRestore = .distantPast
         automatic = value
         prefs.set(value, forKey: "automatic")
         pending = 0
@@ -85,21 +176,29 @@ final class Controller: NSObject, NSApplicationDelegate {
         status = ""
         check()
     }
-    @objc func enable() { mode(true) }
-    @objc func restore() { mode(false) }
+    @objc func enable() { mode(!automatic) }
+    @objc func restore() { mode(false); restoreExternals() }
     @objc func quit() { NSApp.terminate(nil) }
     func applicationWillTerminate(_ notification: Notification) {
+        for id in disabled.keys where CGDisplayIsBuiltin(id) == 0 { try? setEnabled(id, true) }
         if saved != 0 && CGDisplayIsBuiltin(saved) != 0 { try? setEnabled(saved, true) }
     }
     func check() {
-        guard !sleeping, !blocked, let screens = Screens() else { return }
-        let usable = screens.external.contains { trusted.contains(model($0)) }
-        let hide = automatic && usable
+        guard !sleeping, let screens = Screens() else { return }
+        refresh(screens)
+        guard !blocked else { return }
+        if screens.external.isEmpty { manualOff = false }
+        if !screens.ids.contains(where: { CGDisplayIsActive($0) != 0 }), saved == 0 {
+            for id in disabled.keys where CGDisplayIsBuiltin(id) == 0 { try? setEnabled(id, true) }
+        }
+        let usable = screens.external.contains { selected.contains(key($0)) }
+        let hide = manualOff || (automatic && usable)
         if let panel = screens.panel, CGDisplayIsActive(panel) != 0 {
+            if manualOff { manualOff = false; draw("内屏已开启"); saved = 0; return }
             saved = 0
             guard hide else {
                 pending = 0
-                draw(automatic ? "等待已记住的外接屏" : "内屏已开启")
+                draw(automatic ? "等待选中的外接屏" : "内屏已开启")
                 return
             }
             guard CGDisplayIsInMirrorSet(panel) == 0 else { draw("镜像模式下暂停"); return }
