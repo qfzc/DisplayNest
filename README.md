@@ -1,18 +1,24 @@
 <p align="center">
-  <img src="assets/LidOpen.svg" width="128" height="128" alt="LidOpen – MacBook 开盖息屏工具">
+  <img src="assets/cover.svg" width="100%" alt="LidOpen for macOS — two external monitors active, MacBook display off">
 </p>
 
-# LidOpen · MacBook 开盖息屏
+<h1 align="center">Turn off your MacBook screen with the lid open</h1>
 
-**保持 MacBook 开盖，关闭内置屏幕，只用外接显示器。** LidOpen 是一款用 Swift 和 SwiftUI 编写的 macOS 菜单栏工具。你可以让内屏退出桌面，继续使用内置麦克风、摄像头和键盘，鼠标和窗口也不会跑到已关闭的屏幕上。
+<p align="center">
+  Keep your desk monitors on and your built-in mic, camera and keyboard within reach.<br>
+  LidOpen removes the laptop screen from your desktop so windows and the pointer stay where you can see them.
+</p>
 
-[English guide](README.en.md) · [安装](#安装) · [使用](#使用) · [常见问题](#常见问题)
+<p align="center">
+  <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a> &nbsp; / &nbsp;
+  <a href="#install">Install</a> · <a href="#display-controls">Display controls</a> · <a href="#faq">FAQ</a> · <a href="https://github.com/qfzc/LidOpen/issues">Issues</a>
+</p>
 
-**Turn off your MacBook display with the lid open.** Choose which external monitors trigger automatic display switching, or toggle each screen from the macOS menu bar.
+## Install
 
-## 安装
+LidOpen is a native macOS menu bar app built with SwiftUI. The interface follows your preferred language, with English and Simplified Chinese available.
 
-已在 Apple M1 Pro、macOS 15.7.3 上验证。需要 Xcode Command Line Tools。首次安装开发工具可运行 `xcode-select --install`。升级前请先从菜单栏退出旧版。
+**Build from source** with Xcode Command Line Tools. If you need the tools, run `xcode-select --install` first. Quit any previous version before rebuilding.
 
 ```sh
 git clone https://github.com/qfzc/LidOpen.git
@@ -21,28 +27,50 @@ bash build.sh
 open ~/Applications/LidOpen.app
 ```
 
-应用安装到当前用户的「应用程序」目录，无需 BetterDisplay。界面为简体中文。
+> [!NOTE]
+> Tested on a MacBook Pro with M1 Pro and macOS 15.7.3. LidOpen uses the private CoreGraphics function `CGSConfigureDisplayEnabled`. Other Macs and macOS versions may behave differently.
 
-## 使用
+## Display controls
 
-打开 LidOpen，或点击菜单栏「内屏」→「显示器设置…」。关闭窗口后，应用继续在后台运行。
+<img align="right" width="44%" src="assets/settings-en.png" alt="LidOpen settings showing two active 4K monitors and the built-in display switched off">
 
-- **只用外接屏**：打开「自动关闭 MacBook 内屏」，勾选办公桌上的外接显示器。任一勾选的屏幕处于活动扩展模式时，内屏自动关闭。最后一台匹配的屏幕断开后，应用会尝试恢复内屏。
-- **单独关闭一块屏幕**：使用对应名称旁的开关。手动切换内屏会暂停自动模式。镜像模式和最后一块活动屏幕有切换限制。
-- **恢复全部屏幕**：点击「全部开启」，暂停自动模式并尝试恢复本次运行中关闭的显示器。
+### At your desk
 
-首次启动默认选择当前扩展屏，建议只勾选实体显示器。选择按显示器 UUID 保存，更换接口或扩展坞后可能需要重新勾选。
+Open **LidOpen → Display Settings…** in the menu bar. Enable **Automatically turn off the built-in display** and select your desk monitors.
 
-## 常见问题
+Any selected monitor extending the desktop triggers the rule. When the last one disconnects, LidOpen tries to restore the laptop screen.
 
-### 开盖息屏和把亮度调到零有什么区别？
+### On a video call
 
-LidOpen 让屏幕退出 macOS 桌面。外接显示器失去信号后是否进入待机取决于硬件。工具不会修改系统音频输入或麦克风权限。
+Leave the lid open to use the built-in camera and microphone. Select the MacBook microphone in your call app if another input is active. LidOpen leaves audio settings unchanged.
 
-### 如果屏幕没有恢复怎么办？
+### Back to three screens
 
-重新连接外接屏，选择「全部开启」。外接屏手动关闭记录仅在本次运行中有效。异常退出后可重新插拔外接屏，必要时重新登录。卸载前请在菜单栏选择「恢复全部并退出」，再移除应用。
+Click **Enable All** to pause automation and restore displays. You can also toggle one screen at a time. Manually switching the built-in display pauses automation.
 
-### 支持哪些 Mac？
+<br clear="right">
 
-目前仅验证了上述 M1 Pro 环境。LidOpen 使用非公开的 CoreGraphics 接口 `CGSConfigureDisplayEnabled`，其他机型或 macOS 更新可能影响兼容性。反馈问题时请附上机型、macOS 版本、显示器连接方式和复现步骤。
+## FAQ
+
+<details>
+<summary><strong>How is this different from setting brightness to zero?</strong></summary>
+
+A dimmed display still occupies desktop space. LidOpen disconnects the display in macOS, so you can’t lose windows on a dark screen. An external monitor’s standby behavior depends on its hardware.
+
+</details>
+
+<details>
+<summary><strong>Can I use two external monitors and ignore a projector?</strong></summary>
+
+Yes. On first launch, LidOpen selects the current extended displays. Check only your desk monitors and leave the projector unchecked. Use extended desktop mode. Mirroring limits which displays can be switched. LidOpen remembers display UUIDs, which can change when you switch docks or ports.
+
+</details>
+
+<details>
+<summary><strong>How do I restore a screen or uninstall LidOpen?</strong></summary>
+
+Closing the window leaves the menu bar app running. Choose **Restore All and Quit** before removing the app from your Applications folder. Manual external display state lasts only for the current run. After an unexpected exit, reconnect the monitor or log out and back in if needed.
+
+</details>
+
+[Report a display issue](https://github.com/qfzc/LidOpen/issues/new) with your Mac model, macOS version, connection type and steps to reproduce.
