@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <title>LidOpen — open laptop with a sleeping display</title>
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2=".7" y2="1">
+      <stop stop-color="#315ced"/><stop offset=".56" stop-color="#193593"/><stop offset="1" stop-color="#0b164b"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#c0eaff"/>
+    </linearGradient>
+  </defs>
+  <rect x="62" y="62" width="900" height="900" rx="205" fill="url(#night)"/>
+  <path d="M238 631V346Q238 286 298 286H726Q786 286 786 346V631" fill="none" stroke="url(#rim)" stroke-width="54" stroke-linecap="round"/>
+  <path fill="#68ffdf" d="M537 360a121 121 0 1 0 97 151A110 110 0 0 1 537 360Z"/>
+  <path fill="#fff" d="M182 690H434Q446 690 452 702L458 712H566L572 702Q578 690 590 690H842Q854 690 850 704Q834 762 760 762H264Q190 762 174 704Q170 690 182 690Z"/>
+</svg>
