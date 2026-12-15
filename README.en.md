@@ -1,16 +1,16 @@
-# LidOpen — Turn off the MacBook screen with the lid open
+# LidOpen · Multi-display controls for the Mac menu bar
 
-[简体中文 · MacBook 不合盖关闭内屏，只用外接显示器](README.md) · [Download](#install) · [Display controls](#display-controls) · [FAQ](#faq)
+[简体中文](README.md) · [Download](#install) · [Display controls](#display-controls) · [Changelog](CHANGELOG.md) · [FAQ](#faq)
 
-**How do I use only an external monitor without closing my MacBook?** Set the external monitor to extend your desktop, then use LidOpen to disable the built-in display. Your pointer and windows stay on the external monitor while the built-in keyboard, camera and microphone remain available.
+**Choose which displays to use and adjust the brightness of each one from the macOS menu bar.** On a MacBook, you can also choose which external monitors automatically turn off the built-in screen.
 
-LidOpen is a macOS menu bar app that lets you choose **which monitors trigger automatic switching**. Use two external displays at your desk and keep the laptop screen on when you connect a meeting-room projector.
-
-<p align="center"><img src="assets/LidOpen.svg" width="128" alt="LidOpen macOS display utility"></p>
+- **Balance a bright monitor and a dim one.** Each display has its own slider. On compatible external monitors, LidOpen adjusts the backlight directly over DDC/CI.
+- **Focus on one screen.** Choose **Use Only This Display**, then **Restore Previous Displays** to bring the others back.
+- **Move between your desk and a meeting room.** Select only your desk monitors for automatic switching. At your desk, keep the lid open and use the MacBook keyboard, camera and microphone with the built-in screen off. Connect just the projector and the laptop screen stays on.
 
 ## Install
 
-**[Download LidOpen v0.1.0 for Apple Silicon](https://github.com/qfzc/LidOpen/releases/tag/v0.1.0)**. Unzip `LidOpen-v0.1.0-macOS-arm64.zip` and move `LidOpen.app` to Applications. This build requires macOS 15.0 or later. It is ad-hoc signed and has not been notarized by Apple. macOS may warn that it cannot verify the developer.
+**[Download LidOpen v0.2.0 for Apple Silicon](https://github.com/qfzc/LidOpen/releases/tag/v0.2.0)**. Unzip `LidOpen-v0.2.0-macOS-arm64.zip` and move `LidOpen.app` to Applications. This build requires macOS 15.0 or later. It is ad-hoc signed and has not been notarized by Apple. macOS may warn that it cannot verify the developer.
 
 > **Compatibility** · Tested on a MacBook Pro with M1 Pro and macOS 15.7.3. LidOpen uses the private CoreGraphics function `CGSConfigureDisplayEnabled`. Other Macs and macOS versions may behave differently.
 
@@ -25,8 +25,6 @@ open ~/Applications/LidOpen.app
 
 The build script also updates an existing writable copy of LidOpen in /Applications.
 
-The v0.1.0 download supports English and Simplified Chinese and starts with automation enabled. The controls below describe the newer local source build.
-
 ## Display controls
 
 Click the laptop or display icon in the menu bar for quick controls. Right-click for settings, recovery and quit. Hover for status. LidOpen follows the system language by default. Use **Language** at the bottom of the window to switch between English, Simplified Chinese, Traditional Chinese, Japanese, Korean, French, German, Spanish and Portuguese. Changes apply immediately and are saved.
@@ -39,7 +37,7 @@ Click the laptop or display icon in the menu bar for quick controls. Right-click
 
 ## FAQ
 
-### Why does the mouse still move onto my MacBook screen at zero brightness?
+### Why does the mouse still move onto my MacBook screen after I dim it?
 
 A dark panel still occupies desktop space. LidOpen disconnects the internal display from the macOS desktop, so the pointer and windows stay on active screens. This setup is sometimes called open-lid clamshell mode.
 
@@ -49,7 +47,7 @@ Yes, if your Mac and dock already support that extended desktop configuration. L
 
 ### Do I need BetterDisplay to turn off the laptop screen?
 
-No. LidOpen runs independently and focuses on connecting and disconnecting displays. It does not provide virtual displays or custom HiDPI resolutions.
+No. LidOpen works independently. It does not provide virtual displays or custom HiDPI resolutions.
 
 ### Why is my MacBook screen still on?
 
