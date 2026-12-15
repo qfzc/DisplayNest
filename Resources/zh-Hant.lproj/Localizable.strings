@@ -6,7 +6,6 @@
 "explanation" = "任一勾選的外接顯示器延伸桌面時，關閉內建螢幕。全部中斷連接後，重新開啟內建螢幕。";
 "connect" = "請連接外接顯示器";
 "hint" = "手動切換內建螢幕會暫停自動模式。無法關閉最後一個使用中的顯示器。";
-"shortTitle" = "內建螢幕";
 "settings" = "顯示器設定…";
 "autoMenu" = "自動關閉內建螢幕";
 "restoreMenu" = "全部開啟並暫停自動模式";
@@ -31,3 +30,18 @@
 "disabling" = "正在關閉內建螢幕";
 "restoring" = "正在恢復內建螢幕";
 "failed" = "切換失敗，請重新選擇模式";
+"identify" = "識別顯示器";
+"solo" = "只用此螢幕";
+"undo" = "還原原有組合";
+"resume" = "恢復自動";
+"timed" = "暫停 30 分鐘";
+"choose" = "請在設定中勾選外接螢幕";
+"switching" = "正在切換顯示器…";
+"manual" = "自動模式已暫停";
+"untilChange" = "外接螢幕變更後恢復自動模式";
+"last" = "需保留一個可用螢幕";
+"retry" = "重試";
+"brightness" = "亮度";
+"softwareBrightness" = "遮罩調光";
+"ddcBrightness" = "硬體亮度 · DDC";
+"gammaBrightness" = "Gamma 調光";

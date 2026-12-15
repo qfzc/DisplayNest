@@ -6,7 +6,6 @@
 "explanation" = "The built-in display turns off when any selected display extends the desktop. It turns back on when all selected displays disconnect.";
 "connect" = "Connect an external display.";
 "hint" = "Manually switching the built-in display pauses automatic mode. You can’t turn off the last active display.";
-"shortTitle" = "Built-in";
 "settings" = "Display Settings…";
 "autoMenu" = "Auto-disable Built-in Display";
 "restoreMenu" = "Enable All and Pause Automatic Mode";
@@ -31,3 +30,18 @@
 "disabling" = "Turning off the built-in display…";
 "restoring" = "Restoring the built-in display…";
 "failed" = "Couldn’t switch displays. Select the mode again.";
+"identify" = "Identify Displays";
+"solo" = "Use Only This Display";
+"undo" = "Restore Previous Displays";
+"resume" = "Resume";
+"timed" = "Pause for 30 min";
+"choose" = "Select a display in Settings";
+"switching" = "Switching displays…";
+"manual" = "Automation paused";
+"untilChange" = "Paused until external displays change";
+"last" = "One usable display must stay on";
+"retry" = "Retry";
+"brightness" = "Brightness";
+"softwareBrightness" = "Overlay dimming";
+"ddcBrightness" = "DDC brightness";
+"gammaBrightness" = "Gamma dimming";

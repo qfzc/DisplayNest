@@ -6,7 +6,6 @@
 "explanation" = "L’écran intégré s’éteint dès qu’un des moniteurs sélectionnés étend le bureau. Il se rallume quand ils sont tous déconnectés.";
 "connect" = "Connectez un moniteur externe.";
 "hint" = "Le réglage manuel de l’écran intégré suspend le mode automatique. Le dernier écran actif ne peut pas être éteint.";
-"shortTitle" = "Écran";
 "settings" = "Réglages des moniteurs…";
 "autoMenu" = "Éteindre automatiquement l’écran intégré";
 "restoreMenu" = "Tout activer et suspendre le mode automatique";
@@ -31,3 +30,18 @@
 "disabling" = "Extinction de l’écran intégré…";
 "restoring" = "Réactivation de l’écran intégré…";
 "failed" = "Échec de la commutation. Sélectionnez à nouveau le mode.";
+"identify" = "Identifier les écrans";
+"solo" = "Utiliser uniquement cet écran";
+"undo" = "Rétablir les écrans précédents";
+"resume" = "Reprendre";
+"timed" = "Pause de 30 min";
+"choose" = "Sélectionnez un écran dans les réglages";
+"switching" = "Changement en cours…";
+"manual" = "Mode automatique en pause";
+"untilChange" = "En pause jusqu’au changement d’écran externe";
+"last" = "Un écran doit rester actif";
+"retry" = "Réessayer";
+"brightness" = "Luminosité";
+"softwareBrightness" = "Filtre sombre";
+"ddcBrightness" = "Luminosité DDC";
+"gammaBrightness" = "Gamma";

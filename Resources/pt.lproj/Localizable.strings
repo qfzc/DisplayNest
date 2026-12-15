@@ -6,7 +6,6 @@
 "explanation" = "A tela integrada desliga quando um dos monitores selecionados estende a mesa. Ela volta a ligar quando todos são desconectados.";
 "connect" = "Conecte um monitor externo.";
 "hint" = "Ligar ou desligar a tela integrada manualmente pausa o modo automático. Não é possível desligar o último monitor ativo.";
-"shortTitle" = "Tela";
 "settings" = "Ajustes dos monitores…";
 "autoMenu" = "Desligar a tela integrada automaticamente";
 "restoreMenu" = "Ativar todos e pausar o modo automático";
@@ -31,3 +30,18 @@
 "disabling" = "Desligando a tela integrada…";
 "restoring" = "Restaurando a tela integrada…";
 "failed" = "Falha ao alternar. Selecione o modo novamente.";
+"identify" = "Identificar telas";
+"solo" = "Usar apenas esta tela";
+"undo" = "Restaurar seleção anterior";
+"resume" = "Retomar";
+"timed" = "Pausar por 30 min";
+"choose" = "Selecione uma tela nos ajustes";
+"switching" = "Alterando telas…";
+"manual" = "Modo automático em pausa";
+"untilChange" = "Pausa até que as telas externas mudem";
+"last" = "Uma tela deve permanecer ativa";
+"retry" = "Tentar novamente";
+"brightness" = "Brilho";
+"softwareBrightness" = "Filtro escuro";
+"ddcBrightness" = "Brilho DDC";
+"gammaBrightness" = "Gama";

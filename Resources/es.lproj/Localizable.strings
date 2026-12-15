@@ -6,7 +6,6 @@
 "explanation" = "La pantalla integrada se apaga cuando cualquiera de las pantallas seleccionadas amplía el escritorio. Se enciende al desconectarlas todas.";
 "connect" = "Conecta una pantalla externa.";
 "hint" = "Cambiar manualmente el estado de la pantalla integrada pausa el modo automático. No se puede apagar la última pantalla activa.";
-"shortTitle" = "Interna";
 "settings" = "Ajustes de pantallas…";
 "autoMenu" = "Apagar automáticamente la pantalla integrada";
 "restoreMenu" = "Activar todas y pausar el modo automático";
@@ -31,3 +30,18 @@
 "disabling" = "Apagando la pantalla integrada…";
 "restoring" = "Restaurando la pantalla integrada…";
 "failed" = "No se pudo cambiar de pantalla. Vuelve a elegir el modo.";
+"identify" = "Identificar pantallas";
+"solo" = "Usar solo esta pantalla";
+"undo" = "Restaurar selección anterior";
+"resume" = "Reanudar";
+"timed" = "Pausar 30 min";
+"choose" = "Selecciona una pantalla en Ajustes";
+"switching" = "Cambiando pantallas…";
+"manual" = "Modo automático en pausa";
+"untilChange" = "En pausa hasta que cambien las pantallas externas";
+"last" = "Una pantalla debe seguir activa";
+"retry" = "Reintentar";
+"brightness" = "Brillo";
+"softwareBrightness" = "Filtro oscuro";
+"ddcBrightness" = "Brillo DDC";
+"gammaBrightness" = "Gamma";

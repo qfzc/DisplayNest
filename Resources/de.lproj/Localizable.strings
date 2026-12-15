@@ -6,7 +6,6 @@
 "explanation" = "Das integrierte Display schaltet sich aus, sobald eines der ausgewählten Displays den Schreibtisch erweitert. Es schaltet sich wieder ein, wenn alle getrennt sind.";
 "connect" = "Schließe ein externes Display an.";
 "hint" = "Manuelles Umschalten des integrierten Displays pausiert die Automatik. Das letzte aktive Display lässt sich nicht ausschalten.";
-"shortTitle" = "Intern";
 "settings" = "Displayeinstellungen…";
 "autoMenu" = "Internes Display automatisch ausschalten";
 "restoreMenu" = "Alle einschalten und Automatik pausieren";
@@ -31,3 +30,18 @@
 "disabling" = "Internes Display wird ausgeschaltet…";
 "restoring" = "Internes Display wird wieder aktiviert…";
 "failed" = "Umschalten fehlgeschlagen. Wähle den Modus erneut.";
+"identify" = "Displays identifizieren";
+"solo" = "Nur dieses Display verwenden";
+"undo" = "Vorherige Auswahl";
+"resume" = "Fortsetzen";
+"timed" = "30 Min. pausieren";
+"choose" = "Display in den Einstellungen auswählen";
+"switching" = "Displays werden umgeschaltet…";
+"manual" = "Automatik pausiert";
+"untilChange" = "Pause bis zur Änderung der externen Displays";
+"last" = "Ein Display muss aktiv bleiben";
+"retry" = "Erneut versuchen";
+"brightness" = "Helligkeit";
+"softwareBrightness" = "Overlay-Dimmung";
+"ddcBrightness" = "DDC-Helligkeit";
+"gammaBrightness" = "Gamma-Dimmung";

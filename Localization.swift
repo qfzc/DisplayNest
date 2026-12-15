@@ -23,7 +23,8 @@ enum Language: String, CaseIterable {
 struct Strings {
     enum Key: String, CaseIterable {
         case language, system, displays, enableAll, autoTitle, explanation, connect, hint
-        case shortTitle, settings, autoMenu, restoreMenu, quitMenu
+        case settings, autoMenu, restoreMenu, quitMenu, identify, solo, undo, resume, timed, choose, switching, manual, untilChange, last, retry
+        case brightness, softwareBrightness, ddcBrightness, gammaBrightness
         case builtIn, on, disconnected, off, mirror, main, extended, display
         case connectionError, panelOn, waiting, paused, checking, retryMode
         case panelMissing, panelOff, waitingPanel, disabling, restoring, failed

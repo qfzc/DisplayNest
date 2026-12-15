@@ -6,7 +6,6 @@
 "explanation" = "任一勾选的外接屏正在扩展桌面时关闭内屏，全部断开后恢复。";
 "connect" = "请连接外接显示器";
 "hint" = "手动切换内屏会暂停自动模式。最后一块可用屏幕不能关闭。";
-"shortTitle" = "内屏";
 "settings" = "显示器设置…";
 "autoMenu" = "自动关闭内屏";
 "restoreMenu" = "全部开启并暂停自动关闭";
@@ -31,3 +30,18 @@
 "disabling" = "正在关闭内屏";
 "restoring" = "正在恢复内屏";
 "failed" = "切换失败，请重新选择模式";
+"identify" = "识别显示器";
+"solo" = "仅用此屏";
+"undo" = "恢复原组合";
+"resume" = "恢复自动";
+"timed" = "暂停 30 分钟";
+"choose" = "请在设置中勾选外接屏";
+"switching" = "正在切换显示器…";
+"manual" = "自动模式已暂停";
+"untilChange" = "外接屏变化后恢复自动模式";
+"last" = "需保留一块可用屏幕";
+"retry" = "重试";
+"brightness" = "亮度";
+"softwareBrightness" = "遮罩调光";
+"ddcBrightness" = "硬件亮度 · DDC";
+"gammaBrightness" = "Gamma 调光";
