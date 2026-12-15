@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.2.0 — 2026-12-15
 
 - Add per-display brightness controls with native, DDC/CI, gamma and overlay support.
 - Add display identification, individual display switching and single-display mode.
