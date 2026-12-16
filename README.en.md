@@ -62,3 +62,7 @@ Yes. Keep the lid open and select the built-in microphone and camera in your cal
 Reconnect the external monitor and click **Enable All**. Closing settings leaves LidOpen running. Choose **Restore All and Quit** before removing the app. Manual external display state lasts only for the current run. After an unexpected exit, reconnect the display or log out and back in if needed.
 
 [Report a display issue](https://github.com/qfzc/LidOpen/issues/new) with your Mac model, macOS version, connection type and steps to reproduce.
+
+## License
+
+LidOpen is released under the [MIT License](LICENSE).

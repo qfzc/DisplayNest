@@ -71,3 +71,7 @@ LidOpen 优先使用 macOS 原生亮度或 DDC/CI 硬件背光。Apple Silicon �
 重新接上外接屏，点击「全部开启」。关闭设置窗口后应用仍在菜单栏运行，卸载前请选择「恢复全部并退出」，再删除应用。手动关闭外接屏的记录仅在本次运行中有效。异常退出后可尝试重新插拔显示器，必要时重新登录。
 
 [反馈显示器问题](https://github.com/qfzc/LidOpen/issues/new)时，请附上机型、macOS 版本、连接方式和复现步骤。
+
+## 开源许可
+
+LidOpen 采用 [MIT 许可证](LICENSE)。

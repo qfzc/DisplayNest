@@ -17,6 +17,7 @@ for size in 16 32 128 256 512; do
 done
 iconutil -c icns "$icons" -o "$app/Contents/Resources/LidOpen.icns"
 cp -R Resources/*.lproj "$app/Contents/Resources/"
+cp LICENSE "$app/Contents/Resources/LICENSE"
 swiftc -O -target arm64-apple-macosx15.0 Localization.swift Policy.swift Display.swift DDC.swift Gamma.swift Brightness.swift Settings.swift main.swift -o "$app/Contents/MacOS/LidOpen"
 cat > "$app/Contents/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
