@@ -8,6 +8,10 @@
 - **想专注用一块屏幕时**，点「仅用此屏」。需要多屏时，点「恢复原组合」重新启用之前的屏幕。
 - **在工位和会议室之间切换时**，只勾选工位的显示器。回到工位，MacBook 开盖也能关闭内屏，键盘、摄像头和麦克风仍可用。只接会议室投影仪时，内屏保持开启。
 
+<p align="center">
+  <img src="assets/settings-en.png" width="507" alt="LidOpen 设置窗口，MacBook 内屏已关闭，两台外接屏分别使用 Gamma 调光和 DDC 硬件背光">
+</p>
+
 ## 安装
 
 **[下载 LidOpen v0.2.0（Apple Silicon）](https://github.com/qfzc/LidOpen/releases/tag/v0.2.0)**。选择 `LidOpen-v0.2.0-macOS-arm64.zip`，解压后把 `LidOpen.app` 拖入「应用程序」。此版本需要 macOS 15.0 或更高版本，采用临时签名，未经 Apple 公证。macOS 可能提示无法验证开发者。

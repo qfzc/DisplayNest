@@ -8,6 +8,10 @@
 - **Focus on one screen.** Choose **Use Only This Display**, then **Restore Previous Displays** to bring the others back.
 - **Move between your desk and a meeting room.** Select only your desk monitors for automatic switching. At your desk, keep the lid open and use the MacBook keyboard, camera and microphone with the built-in screen off. Connect just the projector and the laptop screen stays on.
 
+<p align="center">
+  <img src="assets/settings-en.png" width="507" alt="LidOpen settings with the MacBook display off and separate gamma and DDC brightness sliders for two external displays">
+</p>
+
 ## Install
 
 **[Download LidOpen v0.2.0 for Apple Silicon](https://github.com/qfzc/LidOpen/releases/tag/v0.2.0)**. Unzip `LidOpen-v0.2.0-macOS-arm64.zip` and move `LidOpen.app` to Applications. This build requires macOS 15.0 or later. It is ad-hoc signed and has not been notarized by Apple. macOS may warn that it cannot verify the developer.
