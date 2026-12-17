@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
-  <title>ScreenPilot — open laptop with a sleeping display</title>
+  <title>DisplayNest — open laptop with a sleeping display</title>
   <defs>
     <linearGradient id="night" x1="0" y1="0" x2=".7" y2="1">
       <stop stop-color="#315ced"/><stop offset=".56" stop-color="#193593"/><stop offset="1" stop-color="#0b164b"/>
