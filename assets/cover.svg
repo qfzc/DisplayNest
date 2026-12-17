@@ -1,5 +1,5 @@
 <svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 456" width="1440" height="456">
-  <title>LidOpen — two external displays and an open laptop with its screen off</title>
+  <title>ScreenPilot — two external displays and an open laptop with its screen off</title>
   <defs>
     <linearGradient id="sky" x2="0" y2="1">
       <stop stop-color="#243abb"/><stop offset=".48" stop-color="#507fff"/><stop offset=".88" stop-color="#7ffff0"/>
@@ -47,7 +47,7 @@
   <path fill="#526898" d="M950 385H1010L1006 391H954Z"/>
   <g font-family="Inter, Helvetica Neue, Arial, sans-serif">
     <text x="84" y="145" font-size="24" font-weight="600" letter-spacing="4" fill="#71f5df">DISPLAY CONTROL</text>
-    <text x="77" y="262" font-size="112" font-weight="700" letter-spacing="-5" fill="white">LidOpen</text>
+    <text x="77" y="262" font-size="94" font-weight="700" letter-spacing="-5" fill="white">ScreenPilot</text>
     <text x="84" y="329" font-size="38" fill="#d3dfff">Lid open. Screen off.</text>
   </g>
 </svg>

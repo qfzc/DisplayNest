@@ -1,4 +1,4 @@
-# LidOpen · Mac 菜单栏多屏管理工具
+# ScreenPilot · Mac 菜单栏多屏管理工具
 
 [English](README.en.md) · [下载与安装](#安装) · [显示器设置](#显示器设置) · [更新日志](CHANGELOG.md) · [常见问题](#常见问题)
 
@@ -9,25 +9,27 @@
 - **在工位和会议室之间切换时**，只勾选工位的显示器。回到工位，MacBook 开盖也能关闭内屏，键盘、摄像头和麦克风仍可用。只接会议室投影仪时，内屏保持开启。
 
 <p align="center">
-  <img src="assets/settings-en.png" width="507" alt="LidOpen 设置窗口，MacBook 内屏已关闭，两台外接屏分别使用 Gamma 调光和 DDC 硬件背光">
+  <img src="assets/settings-en.png" width="507" alt="ScreenPilot 设置窗口，MacBook 内屏已关闭，两台外接屏分别使用 Gamma 调光和 DDC 硬件背光">
 </p>
+
+ScreenPilot 原名 LidOpen。上图和 v0.2.0 下载包仍使用旧名。运行 ScreenPilot 前请先退出 LidOpen，原有设置会保留。
 
 ## 安装
 
-**[下载 LidOpen v0.2.0（Apple Silicon）](https://github.com/qfzc/LidOpen/releases/tag/v0.2.0)**。选择 `LidOpen-v0.2.0-macOS-arm64.zip`，解压后把 `LidOpen.app` 拖入「应用程序」。此版本需要 macOS 15.0 或更高版本，采用临时签名，未经 Apple 公证。macOS 可能提示无法验证开发者。
+**[下载 LidOpen v0.2.0（Apple Silicon）](https://github.com/qfzc/ScreenPilot/releases/tag/v0.2.0)**。选择 `LidOpen-v0.2.0-macOS-arm64.zip`，解压后把 `LidOpen.app` 拖入「应用程序」。此版本需要 macOS 15.0 或更高版本，采用临时签名，未经 Apple 公证。macOS 可能提示无法验证开发者。
 
-> **兼容性**　已验证的环境为 M1 Pro MacBook Pro、macOS 15.7.3。LidOpen 使用非公开的 CoreGraphics 接口 `CGSConfigureDisplayEnabled`，其他机型或系统版本可能表现不同。
+> **兼容性**　已验证的环境为 M1 Pro MacBook Pro、macOS 15.7.3。ScreenPilot 使用非公开的 CoreGraphics 接口 `CGSConfigureDisplayEnabled`，其他机型或系统版本可能表现不同。
 
 **从源码构建**需要 Xcode Command Line Tools。若尚未安装，请先运行 `xcode-select --install`。升级前请退出旧版。
 
 ```sh
-git clone https://github.com/qfzc/LidOpen.git
-cd LidOpen
+git clone https://github.com/qfzc/ScreenPilot.git
+cd ScreenPilot
 bash build.sh
-open ~/Applications/LidOpen.app
+open ~/Applications/ScreenPilot.app
 ```
 
-构建脚本将应用安装到当前用户的「应用程序」目录。如果系统「应用程序」中已有可写的 LidOpen，也会同步更新该副本。
+构建脚本将应用安装到当前用户的「应用程序」目录。如果系统「应用程序」中已有可写的 ScreenPilot，也会同步更新该副本。
 
 ## 显示器设置
 
@@ -37,7 +39,7 @@ open ~/Applications/LidOpen.app
 
 打开菜单栏面板或设置窗口，拖动各屏幕下方的滑块，按 1% 到 100% 调节。已关闭或处于镜像模式的屏幕不显示滑块。
 
-LidOpen 优先使用 macOS 原生亮度或 DDC/CI 硬件背光。Apple Silicon 上的外接屏需开启 DDC/CI，且连接链路须支持读写。无法唯一识别同型号屏幕或无法读取背光时，优先使用 Gamma 调光，最后才用遮罩。软件调光的 100% 表示原画面，退出会还原。硬件亮度由显示器保留。
+ScreenPilot 优先使用 macOS 原生亮度或 DDC/CI 硬件背光。Apple Silicon 上的外接屏需开启 DDC/CI，且连接链路须支持读写。无法唯一识别同型号屏幕或无法读取背光时，优先使用 Gamma 调光，最后才用遮罩。软件调光的 100% 表示原画面，退出会还原。硬件亮度由显示器保留。
 
 ### 切换屏幕与自动关闭内屏
 
@@ -52,15 +54,15 @@ LidOpen 优先使用 macOS 原生亮度或 DDC/CI 硬件背光。Apple Silicon �
 
 ### 为什么调暗屏幕后，鼠标还能移过去？
 
-亮度只影响显示效果，macOS 仍把内屏当作桌面的一部分。LidOpen 会在系统中断开内屏，让指针和窗口只能移动到仍然活动的屏幕上。
+亮度只影响显示效果，macOS 仍把内屏当作桌面的一部分。ScreenPilot 会在系统中断开内屏，让指针和窗口只能移动到仍然活动的屏幕上。
 
 ### 可以同时使用两台外接显示器吗？
 
-可以，前提是 Mac 和扩展坞本身支持这套扩展桌面配置。LidOpen 不增加硬件支持的显示器数量。只勾选办公桌上的两台屏幕，保留投影仪未勾选；当只有投影仪连接时，自动规则不会关闭内屏。
+可以，前提是 Mac 和扩展坞本身支持这套扩展桌面配置。ScreenPilot 不增加硬件支持的显示器数量。只勾选办公桌上的两台屏幕，保留投影仪未勾选；当只有投影仪连接时，自动规则不会关闭内屏。
 
 ### 不装 BetterDisplay 能实现开盖息屏吗？
 
-可以。LidOpen 独立运行，适合按外接屏自动开关内屏。它不提供虚拟显示器或自定义 HiDPI 分辨率。
+可以。ScreenPilot 独立运行，适合按外接屏自动开关内屏。它不提供虚拟显示器或自定义 HiDPI 分辨率。
 
 ### 为什么接上显示器后内屏没有关闭？
 
@@ -68,14 +70,14 @@ LidOpen 优先使用 macOS 原生亮度或 DDC/CI 硬件背光。Apple Silicon �
 
 ### 视频会议能继续用 MacBook 的麦克风吗？
 
-可以。保持开盖，在会议软件中选择 MacBook 麦克风或内置摄像头。LidOpen 不会更改音频输入或授予应用权限。
+可以。保持开盖，在会议软件中选择 MacBook 麦克风或内置摄像头。ScreenPilot 不会更改音频输入或授予应用权限。
 
-### 怎么恢复内屏或卸载 LidOpen？
+### 怎么恢复内屏或卸载 ScreenPilot？
 
 重新接上外接屏，点击「全部开启」。关闭设置窗口后应用仍在菜单栏运行，卸载前请选择「恢复全部并退出」，再删除应用。手动关闭外接屏的记录仅在本次运行中有效。异常退出后可尝试重新插拔显示器，必要时重新登录。
 
-[反馈显示器问题](https://github.com/qfzc/LidOpen/issues/new)时，请附上机型、macOS 版本、连接方式和复现步骤。
+[反馈显示器问题](https://github.com/qfzc/ScreenPilot/issues/new)时，请附上机型、macOS 版本、连接方式和复现步骤。
 
 ## 开源许可
 
-LidOpen 采用 [MIT 许可证](LICENSE)。
+ScreenPilot 采用 [MIT 许可证](LICENSE)。

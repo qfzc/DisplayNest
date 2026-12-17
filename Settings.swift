@@ -22,7 +22,7 @@ struct QuickPanel: View {
     var body: some View {
         let s = app.strings
         VStack(spacing: 12) {
-            DisplayHeader(app: app, title: "LidOpen")
+            DisplayHeader(app: app, title: "ScreenPilot")
             DisplayList(app: app)
             AutomationControls(app: app).padding(12).card()
             Divider()

@@ -82,7 +82,7 @@ final class DDC {
 }
 
 final class Backlights {
-    private let queue = DispatchQueue(label: "LidOpen.DDC", qos: .userInitiated)
+    private let queue = DispatchQueue(label: "ScreenPilot.DDC", qos: .userInitiated)
     private var targets = [UInt32: String]()
     private var devices = [UInt32: DDC]()
     private var readings = [UInt32: DDC.Reading]()

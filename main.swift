@@ -134,10 +134,10 @@ final class Controller: NSObject, NSApplicationDelegate, ObservableObject {
     private var lastSymbol = ""
     func updateMenu() {
         guard let button = item.button else { return }
-        let title = "LidOpen · " + status + (automation.pause == nil ? "" : " · " + strings(.manual))
+        let title = "ScreenPilot · " + status + (automation.pause == nil ? "" : " · " + strings(.manual))
         guard button.toolTip != title || lastSymbol != symbol else { return }
         lastSymbol = symbol
-        let image = NSImage(systemSymbolName: symbol, accessibilityDescription: "LidOpen")
+        let image = NSImage(systemSymbolName: symbol, accessibilityDescription: "ScreenPilot")
         image?.isTemplate = true
         button.image = image
         button.toolTip = title
@@ -209,7 +209,7 @@ final class Controller: NSObject, NSApplicationDelegate, ObservableObject {
             let view = NSHostingController(rootView: SettingsPanel(app: self))
             let panel = NSWindow(contentViewController: view)
             panel.styleMask = [.titled, .closable, .miniaturizable]
-            panel.title = "LidOpen"
+            panel.title = "ScreenPilot"
             panel.isReleasedWhenClosed = false
             panel.center()
             window = panel
