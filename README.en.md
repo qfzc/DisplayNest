@@ -9,14 +9,12 @@
 - **Move between your desk and a meeting room.** Select only your desk monitors for automatic switching. At your desk, keep the lid open and use the MacBook keyboard, camera and microphone with the built-in screen off. Connect just the projector and the laptop screen stays on.
 
 <p align="center">
-  <img src="assets/settings-en.png" width="507" alt="DisplayNest settings with the MacBook display off and separate gamma and DDC brightness sliders for two external displays">
+  <img src="assets/settings-en.png" width="510" alt="DisplayNest settings with the MacBook display off and separate gamma and DDC brightness sliders for two external displays">
 </p>
-
-DisplayNest was formerly LidOpen. The screenshot and v0.2.0 download still use the old name. Quit LidOpen before running DisplayNest. Your settings carry over.
 
 ## Install
 
-**[Download LidOpen v0.2.0 for Apple Silicon](https://github.com/qfzc/DisplayNest/releases/tag/v0.2.0)**. Unzip `LidOpen-v0.2.0-macOS-arm64.zip` and move `LidOpen.app` to Applications. This build requires macOS 15.0 or later. It is ad-hoc signed and has not been notarized by Apple. macOS may warn that it cannot verify the developer.
+**[Download DisplayNest for Apple Silicon](https://github.com/qfzc/DisplayNest/releases/latest)**. Unzip the archive and drag the app to Applications. This build requires macOS 15.0 or later. It is ad-hoc signed and has not been notarized by Apple. macOS may warn that it cannot verify the developer.
 
 > **Compatibility** · Tested on a MacBook Pro with M1 Pro and macOS 15.7.3. DisplayNest uses the private CoreGraphics function `CGSConfigureDisplayEnabled`. Other Macs and macOS versions may behave differently.
 

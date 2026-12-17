@@ -9,14 +9,12 @@
 - **在工位和会议室之间切换时**，只勾选工位的显示器。回到工位，MacBook 开盖也能关闭内屏，键盘、摄像头和麦克风仍可用。只接会议室投影仪时，内屏保持开启。
 
 <p align="center">
-  <img src="assets/settings-en.png" width="507" alt="DisplayNest 设置窗口，MacBook 内屏已关闭，两台外接屏分别使用 Gamma 调光和 DDC 硬件背光">
+  <img src="assets/settings-zh-Hans.png" width="510" alt="DisplayNest 设置窗口，MacBook 内屏已关闭，两台外接屏分别使用 Gamma 调光和 DDC 硬件背光">
 </p>
-
-DisplayNest 原名 LidOpen。上图和 v0.2.0 下载包仍使用旧名。运行 DisplayNest 前请先退出 LidOpen，原有设置会保留。
 
 ## 安装
 
-**[下载 LidOpen v0.2.0（Apple Silicon）](https://github.com/qfzc/DisplayNest/releases/tag/v0.2.0)**。选择 `LidOpen-v0.2.0-macOS-arm64.zip`，解压后把 `LidOpen.app` 拖入「应用程序」。此版本需要 macOS 15.0 或更高版本，采用临时签名，未经 Apple 公证。macOS 可能提示无法验证开发者。
+**[下载 DisplayNest（Apple Silicon）](https://github.com/qfzc/DisplayNest/releases/latest)**。解压 ZIP 文件，将应用拖入「应用程序」文件夹。此版本需要 macOS 15.0 或更高版本，采用临时签名，未经 Apple 公证。macOS 可能提示无法验证开发者。
 
 > **兼容性**　已验证的环境为 M1 Pro MacBook Pro、macOS 15.7.3。DisplayNest 使用非公开的 CoreGraphics 接口 `CGSConfigureDisplayEnabled`，其他机型或系统版本可能表现不同。
 
