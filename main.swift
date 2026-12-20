@@ -1,4 +1,5 @@
 import Cocoa
+import IOKit
 import SwiftUI
 
 let prefs = UserDefaults.standard
@@ -9,7 +10,10 @@ struct Screens {
         var list = [UInt32](repeating: 0, count: 64)
         var count: UInt32 = 0
         guard CGGetOnlineDisplayList(64, &list, &count) == .success else { return nil }
-        ids = Array(list.prefix(Int(count)))
+        ids = list.prefix(Int(count)).filter { id in
+            CGDisplayIsBuiltin(id) != 0 || !DisplayPolicy.isVirtual(
+                vendor: CGDisplayVendorNumber(id), model: CGDisplayModelNumber(id))
+        }
     }
     var panel: UInt32? { ids.first { CGDisplayIsBuiltin($0) != 0 } }
     var external: [UInt32] {
@@ -69,6 +73,7 @@ final class Controller: NSObject, NSApplicationDelegate, ObservableObject {
     var lastRestore = Date.distantPast
     @Published var blocked = false
     var sleeping = false
+    private var systemSleeping = false
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         brightnessController.backlights.changed = { [weak self] in
@@ -106,11 +111,14 @@ final class Controller: NSObject, NSApplicationDelegate, ObservableObject {
         }
         Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in self?.check() }
     }
-    @objc func asleep() {
+    @objc func asleep(_ notification: Notification) {
+        if notification.name == NSWorkspace.willSleepNotification { systemSleeping = true }
         sleeping = true
         brightnessController.reset()
     }
-    @objc func awake() {
+    @objc func awake(_ notification: Notification) {
+        if notification.name == NSWorkspace.didWakeNotification { systemSleeping = false }
+        guard !systemSleeping else { return }
         sleeping = false
         automation.reset()
         blocked = false
@@ -373,8 +381,22 @@ final class Controller: NSObject, NSApplicationDelegate, ObservableObject {
         if saved != 0 && CGDisplayIsBuiltin(saved) != 0 { try? setEnabled(saved, true) }
     }
 
+    private var lidOpen: Bool {
+        let root = IOServiceGetMatchingService(kIOMainPortDefault, IOServiceMatching("IOPMrootDomain"))
+        guard root != 0 else { return false }
+        defer { IOObjectRelease(root) }
+        let closed = IORegistryEntryCreateCFProperty(root, "AppleClamshellState" as CFString,
+                                                     kCFAllocatorDefault, 0)?.takeRetainedValue() as? Bool
+        return closed == false
+    }
+
     func check() {
-        guard !sleeping, let screens = Screens() else { return }
+        guard !systemSleeping, !sleeping || saved != 0, let screens = Screens() else { return }
+        // With no physical desktop left, a screen-wake notification may never arrive.
+        if sleeping {
+            if screens.ids.isEmpty && lidOpen { restorePanel(saved, now: Date()) }
+            return
+        }
         let now = Date()
         if busy {
             let complete = expected.allSatisfy { id, on in
@@ -435,12 +457,16 @@ final class Controller: NSObject, NSApplicationDelegate, ObservableObject {
         automation.reset()
         guard saved != 0 else { draw(.panelMissing); return }
         guard !DisplayPolicy.keepPanelOff(manual: manualOff, automatic: enabled, matches: selected, available: externals) else { draw(.panelOff); return }
-        guard CGDisplayIsBuiltin(saved) != 0 else { draw(.waitingPanel); return }
+        restorePanel(screens.panel ?? saved, now: now)
+    }
+
+    private func restorePanel(_ id: UInt32, now: Date) {
+        guard id != 0, CGDisplayIsBuiltin(id) != 0 else { draw(.waitingPanel); return }
         guard now.timeIntervalSince(lastRestore) > 4 else { draw(.restoring); return }
         lastRestore = now
         do {
-            try setEnabled(saved, true)
-            track([saved: true])
+            try setEnabled(id, true)
+            track([id: true])
         } catch { draw(.failed) }
     }
 }

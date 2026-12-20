@@ -22,6 +22,11 @@ rule.pause = .manual
 rule.update([], now: .distantFuture)
 assert(rule.pause == .manual)
 
+// Captured from the only online display after the last external was unplugged.
+assert(DisplayPolicy.isVirtual(vendor: 1970170734, model: 1986622068))
+assert(!DisplayPolicy.isVirtual(vendor: 1970170734, model: 1234))
+assert(!DisplayPolicy.isVirtual(vendor: 1552, model: 1986622068))
+
 for panel: UInt32? in [nil, 1] {
     for ids: Set<UInt32> in [[], [2], [2, 3]] {
         let policy = DisplayPolicy(awakeExternals: ids, panel: panel)

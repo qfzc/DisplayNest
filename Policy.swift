@@ -33,6 +33,11 @@ struct DisplayPolicy {
     let awakeExternals: Set<UInt32>
     let panel: UInt32?
 
+    // CoreGraphics can leave a synthetic "unkn"/"virt" desktop after unplugging.
+    static func isVirtual(vendor: UInt32, model: UInt32) -> Bool {
+        vendor == 0x756e6b6e && model == 0x76697274
+    }
+
     func canDisable(_ id: UInt32) -> Bool {
         if id == panel { return !awakeExternals.isEmpty }
         return awakeExternals.contains(id) && (panel != nil || awakeExternals.count > 1)
